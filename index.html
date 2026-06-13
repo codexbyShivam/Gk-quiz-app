@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GK Quiz App</title>
+
+<style>
+body{
+font-family:Arial,sans-serif;
+background:#f4f4f4;
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+margin:0;
+}
+
+.container{
+background:white;
+padding:25px;
+border-radius:15px;
+box-shadow:0 0 15px rgba(0,0,0,0.2);
+width:90%;
+max-width:500px;
+text-align:center;
+}
+
+input{
+width:90%;
+padding:12px;
+margin:10px 0;
+font-size:16px;
+}
+
+button{
+padding:12px;
+margin:8px 0;
+width:100%;
+font-size:16px;
+cursor:pointer;
+border:none;
+border-radius:8px;
+background:#007bff;
+color:white;
+}
+
+button:hover{
+opacity:0.9;
+}
+
+.option{
+background:#28a745;
+}
+
+.hidden{
+display:none;
+}
+
+#question{
+margin-bottom:20px;
+}
+
+#result{
+font-size:20px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<!-- LOGIN -->
+<div id="loginScreen">
+<h1>GK Quiz App</h1>
+
+<input
+type="text"
+id="username"
+placeholder="Enter Your Name">
+
+<button onclick="startQuiz()">
+Start Quiz
+</button>
+</div>
+
+<!-- QUIZ -->
+<div id="quizScreen" class="hidden">
+<div style="background:#ddd;height:15px;border-radius:10px;">
+    <div id="progressBar"
+    style="background:#22c55e;height:15px;width:0%;border-radius:10px;">
+    </div>
+</div>
+
+<br>
+<h3 id="questionCount"></h3>
+
+<h2 id="question"></h2>
+
+<div id="options"></div>
+
+</div>
+
+<!-- RESULT -->
+<div id="resultScreen" class="hidden">
+
+<h2>Quiz Completed 🎉</h2>
+
+<p id="playerName"></p>
+
+<p id="scoreText"></p>
+
+<p id="accuracyText"></p>
+
+<button onclick="restartQuiz()">
+Restart Quiz
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+let playerName = "";
+
+const quizData = [
+
+{
+question:"What is the capital of India?",
+options:["Mumbai","Delhi","Kolkata","Chennai"],
+answer:"Delhi"
+},
+
+{
+question:"Which planet is known as the Red Planet?",
+options:["Earth","Mars","Jupiter","Venus"],
+answer:"Mars"
+},
+
+{
+question:"How many days are there in a week?",
+options:["5","6","7","8"],
+answer:"7"
+},
+
+{
+question:"Who is known as the Father of the Nation in India?",
+options:["Bhagat Singh","Subhash Chandra Bose","Mahatma Gandhi","Nehru"],
+answer:"Mahatma Gandhi"
+},
+
+{
+question:"What is 10 × 5?",
+options:["40","45","50","55"],
+answer:"50"
+}
+
+];
+
+let currentQuestion = 0;
+let score = 0;
+
+function startQuiz(){
+
+playerName =
+document.getElementById("username").value.trim();
+
+if(playerName===""){
+alert("Please enter your name");
+return;
+}
+
+document.getElementById("loginScreen").classList.add("hidden");
+document.getElementById("quizScreen").classList.remove("hidden");
+
+loadQuestion();
+
+}
+
+function loadQuestion(){
+
+let q = quizData[currentQuestion];
+
+document.getElementById("questionCount").innerText =
+"Question " + (currentQuestion+1) +
+" / " + quizData.length;
+
+document.getElementById("question").innerText =
+q.question;
+
+let optionsHTML = "";
+
+q.options.forEach(option=>{
+
+optionsHTML +=
+`<button class="option"
+onclick="checkAnswer('${option}')">
+${option}
+</button>`;
+
+});
+
+document.getElementById("options").innerHTML =
+optionsHTML;
+
+}
+
+function checkAnswer(selected){
+
+if(selected===quizData[currentQuestion].answer){
+score++;
+}
+
+currentQuestion++;
+
+if(currentQuestion<quizData.length){
+loadQuestion();
+}
+else{
+showResult();
+}
+
+}
+
+function showResult(){
+
+document.getElementById("quizScreen")
+.classList.add("hidden");
+
+document.getElementById("resultScreen")
+.classList.remove("hidden");
+
+let accuracy =
+((score/quizData.length)*100).toFixed(0);
+
+document.getElementById("playerName")
+.innerText = "Name: " + playerName;
+
+document.getElementById("scoreText")
+.innerText =
+"Score: " + score + " / " + quizData.length;
+
+document.getElementById("accuracyText")
+.innerText =
+"Accuracy: " + accuracy + "%";
+
+}
+
+function restartQuiz(){
+
+currentQuestion = 0;
+score = 0;
+
+document.getElementById("resultScreen")
+.classList.add("hidden");
+
+document.getElementById("loginScreen")
+.classList.remove("hidden");
+
+document.getElementById("username").value = "";
+
+}
+
+</script>
+
+</body>
+</html>
